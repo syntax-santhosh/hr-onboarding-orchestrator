@@ -33,28 +33,28 @@ export function WebhookLogsTab({ logs }: WebhookLogsTabProps) {
       {logs.map((log) => (
         <div
           key={log.id}
-          className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs"
+          className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/70 px-4 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-gradient-to-r from-slate-50 via-violet-50/30 to-teal-50/30 px-4 py-3">
             <div className="flex flex-wrap items-center gap-2.5">
               {targetIcon(log.target)}
-              <span className="text-xs font-semibold text-slate-900">
+              <span className="text-xs font-bold text-slate-900">
                 {log.target}
               </span>
-              <span className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
+              <span className="rounded-md bg-violet-100 px-2 py-0.5 font-mono text-[10px] font-bold text-violet-800">
                 {log.method}
               </span>
-              <span className="truncate font-mono text-[11px] text-slate-500">
+              <span className="truncate font-mono text-[11px] text-slate-600">
                 {log.endpoint}
               </span>
             </div>
 
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
                 <CheckCircle2 className="h-3 w-3" />
                 {log.status_code} OK
               </span>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-[11px] text-slate-500">
                 {new Date(log.timestamp).toLocaleString("en-IN", {
                   dateStyle: "short",
                   timeStyle: "medium",
@@ -63,7 +63,7 @@ export function WebhookLogsTab({ logs }: WebhookLogsTabProps) {
             </div>
           </div>
 
-          <pre className="max-h-56 overflow-auto bg-slate-950 p-4 font-mono text-xs leading-relaxed text-slate-200">
+          <pre className="max-h-56 overflow-auto bg-slate-950 p-4 font-mono text-xs leading-relaxed text-teal-200">
             {JSON.stringify(log.payload, null, 2)}
           </pre>
         </div>

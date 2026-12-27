@@ -34,18 +34,28 @@ export function ItTicketsTab({
   ) => {
     const isPending = variant === "pending";
     return (
-      <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+      <div
+        className={`rounded-2xl border p-4 ${
+          isPending
+            ? "border-amber-200/80 bg-gradient-to-b from-amber-50/60 to-white"
+            : "border-emerald-200/80 bg-gradient-to-b from-emerald-50/60 to-white"
+        }`}
+      >
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             {isPending ? (
-              <Clock className="h-4 w-4 text-amber-600" />
+              <div className="rounded-lg bg-amber-100 p-1.5 text-amber-600">
+                <Clock className="h-4 w-4" />
+              </div>
             ) : (
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              <div className="rounded-lg bg-emerald-100 p-1.5 text-emerald-600">
+                <CheckCircle2 className="h-4 w-4" />
+              </div>
             )}
-            <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
+            <h3 className="text-sm font-bold text-slate-900">{title}</h3>
           </div>
           <span
-            className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+            className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
               isPending
                 ? "bg-amber-100 text-amber-800"
                 : "bg-emerald-100 text-emerald-800"
@@ -56,7 +66,7 @@ export function ItTicketsTab({
         </div>
 
         {items.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-slate-200 bg-white py-8 text-center text-xs text-slate-400">
+          <div className="rounded-xl border border-dashed border-slate-200 bg-white/80 py-8 text-center text-xs text-slate-400">
             No {title.toLowerCase()} tickets
           </div>
         ) : (
@@ -64,14 +74,14 @@ export function ItTicketsTab({
             {items.map((tkt) => (
               <div
                 key={tkt.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs"
+                className="flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-2xs transition hover:border-violet-200"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-semibold text-slate-900">
                       {tkt.system_name}
                     </span>
-                    <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                    <span className="rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-semibold text-violet-700">
                       {tkt.department}
                     </span>
                   </div>
@@ -84,9 +94,9 @@ export function ItTicketsTab({
                   <button
                     type="button"
                     onClick={() => onToggleTicket(tkt.id)}
-                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                       isPending
-                        ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                        ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-xs hover:from-emerald-600 hover:to-teal-700"
                         : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                     }`}
                   >
@@ -96,10 +106,10 @@ export function ItTicketsTab({
                 ) : (
                   <span
                     title="Switch to IT Admin to provision tickets"
-                    className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
                       isPending
-                        ? "bg-amber-50 text-amber-700"
-                        : "bg-emerald-50 text-emerald-700"
+                        ? "bg-amber-100/80 text-amber-800"
+                        : "bg-emerald-100/80 text-emerald-800"
                     }`}
                   >
                     <Lock className="h-3 w-3 opacity-70" />

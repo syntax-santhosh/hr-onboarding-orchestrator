@@ -102,28 +102,49 @@ export function OnboardingTrackerTab({
                     )}
                   </td>
                   <td className="px-4 py-3.5">
-                    <div className="font-medium text-slate-900">
-                      {hire.full_name}
-                    </div>
-                    <div className="text-xs text-slate-500">
-                      {hire.personal_email}
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-xs font-bold text-white shadow-2xs">
+                        {hire.full_name
+                          .split(/\s+/)
+                          .slice(0, 2)
+                          .map((p) => p[0]?.toUpperCase() ?? "")
+                          .join("")}
+                      </div>
+                      <div>
+                        <div className="font-semibold text-slate-900">
+                          {hire.full_name}
+                        </div>
+                        <div className="text-xs text-slate-500">
+                          {hire.personal_email}
+                        </div>
+                      </div>
                     </div>
                   </td>
                   <td className="px-4 py-3.5">
                     <div className="font-medium text-slate-800">
                       {hire.role_title}
                     </div>
-                    <span className="mt-0.5 inline-flex rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700">
+                    <span
+                      className={`mt-0.5 inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        hire.department === "Engineering"
+                          ? "bg-violet-100 text-violet-700"
+                          : hire.department === "Finance"
+                            ? "bg-emerald-100 text-emerald-700"
+                            : hire.department === "Sales"
+                              ? "bg-amber-100 text-amber-800"
+                              : "bg-fuchsia-100 text-fuchsia-700"
+                      }`}
+                    >
                       {hire.department}
                     </span>
                   </td>
                   <td className="whitespace-nowrap px-4 py-3.5 text-xs text-slate-600">
                     <div className="flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                      <Calendar className="h-3.5 w-3.5 text-violet-500" />
                       {hire.start_date}
                     </div>
                     <div className="mt-1 flex items-center gap-1.5 text-slate-500">
-                      <MapPin className="h-3.5 w-3.5 text-slate-400" />
+                      <MapPin className="h-3.5 w-3.5 text-teal-500" />
                       {hire.location}
                     </div>
                   </td>
@@ -132,19 +153,21 @@ export function OnboardingTrackerTab({
                   </td>
                   <td className="px-4 py-3.5 sm:px-6">
                     <div className="flex items-center gap-3">
-                      <div className="h-2 w-28 overflow-hidden rounded-full bg-slate-100">
+                      <div className="h-2.5 w-28 overflow-hidden rounded-full bg-slate-100">
                         <div
                           className={`h-full rounded-full transition-all ${
-                            pct === 100 ? "bg-emerald-500" : "bg-indigo-600"
+                            pct === 100
+                              ? "bg-gradient-to-r from-emerald-500 to-teal-500"
+                              : "bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-500"
                           }`}
                           style={{ width: `${pct}%` }}
                         />
                       </div>
-                      <span className="text-xs font-medium text-slate-700">
+                      <span className="text-xs font-semibold text-slate-700">
                         {pct}% ({completedSteps}/{totalSteps})
                       </span>
                     </div>
-                    <p className="mt-1 text-[11px] text-slate-400">
+                    <p className="mt-1 text-[11px] text-slate-500">
                       HR: {completedHr}/{hire.hr_tasks.length} • IT:{" "}
                       {provisionedIt}/{hireTickets.length}
                     </p>

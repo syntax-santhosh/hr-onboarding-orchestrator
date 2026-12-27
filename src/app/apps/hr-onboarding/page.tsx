@@ -251,7 +251,7 @@ export default function HrOnboardingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-gradient-to-br from-violet-50/80 via-white to-teal-50/70 text-slate-900">
       <TopBar
         role={role}
         onRoleChange={setRole}
@@ -263,7 +263,7 @@ export default function HrOnboardingPage() {
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 max-w-md">
           <div
-            className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs font-medium shadow-lg ${
+            className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs font-semibold shadow-lg ${
               toast.type === "error"
                 ? "border-rose-200 bg-rose-50 text-rose-800"
                 : "border-emerald-200 bg-emerald-50 text-emerald-800"
@@ -299,8 +299,8 @@ export default function HrOnboardingPage() {
         />
 
         {/* Tabbed Dashboard */}
-        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 sm:px-6">
+        <section className="overflow-hidden rounded-2xl border border-violet-200/80 bg-white/95 shadow-sm shadow-violet-500/5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-violet-100 bg-gradient-to-r from-violet-50/50 via-white to-teal-50/50 px-4 py-3 sm:px-6">
             <div className="flex flex-wrap items-center gap-1.5" role="tablist">
               {tabs.map((tab) => {
                 const Icon = tab.icon;
@@ -312,18 +312,18 @@ export default function HrOnboardingPage() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                       isActive
-                        ? "bg-slate-900 text-white"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                        ? "bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-sm shadow-violet-500/25"
+                        : "text-slate-600 hover:bg-violet-50 hover:text-violet-900"
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
                     {tab.label}
                     <span
-                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
                         isActive
-                          ? "bg-white/20 text-white"
+                          ? "bg-white/25 text-white"
                           : "bg-slate-100 text-slate-600"
                       }`}
                     >
@@ -334,9 +334,15 @@ export default function HrOnboardingPage() {
               })}
             </div>
 
-            <span className="text-xs text-slate-500">
-              Active Role:{" "}
-              <strong className="font-semibold text-slate-800">{role}</strong>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs text-slate-600">
+              Active Role:
+              <strong
+                className={`font-semibold ${
+                  role === "HR Specialist" ? "text-violet-700" : "text-teal-700"
+                }`}
+              >
+                {role}
+              </strong>
             </span>
           </div>
 

@@ -63,16 +63,16 @@ export function RulesModal({
       aria-modal="true"
     >
       <div className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-200 bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-violet-100 bg-gradient-to-r from-violet-50/60 via-white to-teal-50/60 px-6 py-4 rounded-t-2xl">
           <div className="flex items-center gap-2.5">
-            <div className="rounded-lg bg-indigo-50 p-2 text-indigo-600">
+            <div className="rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 p-2 text-white shadow-xs">
               <Braces className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-bold text-slate-900">
                 Deterministic Provisioning Rules Engine
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 Inspect or customize department-to-IT-system and HR task templates
               </p>
             </div>
@@ -122,7 +122,7 @@ export function RulesModal({
             <button
               type="button"
               onClick={handleSave}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white hover:bg-indigo-700"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:from-violet-700 hover:to-fuchsia-700"
             >
               <Save className="h-3.5 w-3.5" />
               Save Rules

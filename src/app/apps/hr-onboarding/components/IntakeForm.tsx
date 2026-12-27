@@ -39,13 +39,16 @@ export function IntakeForm({
   };
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+    <section className="rounded-2xl border border-violet-200/80 bg-white/95 p-5 shadow-sm shadow-violet-500/5 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-violet-100 pb-4">
         <div>
-          <h2 className="text-base font-semibold text-slate-900">
-            New-Hire Onboarding Intake
-          </h2>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <div className="flex items-center gap-2">
+            <span className="inline-block h-2.5 w-2.5 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500" />
+            <h2 className="text-base font-bold text-slate-900">
+              New-Hire Onboarding Intake
+            </h2>
+          </div>
+          <p className="mt-0.5 text-xs text-slate-600">
             Submitting triggers role-based IT tickets, a personalized Day-1 welcome email, and integration webhooks.
           </p>
         </div>
@@ -54,7 +57,7 @@ export function IntakeForm({
           {selectedRule.systems.map((sys) => (
             <span
               key={sys}
-              className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+              className="rounded-full border border-violet-200/80 bg-gradient-to-r from-violet-50 to-fuchsia-50 px-2.5 py-0.5 text-[11px] font-semibold text-violet-700"
             >
               {sys}
             </span>
@@ -231,7 +234,7 @@ export function IntakeForm({
             <button
               type="submit"
               disabled={!isHr || isDuplicateEmail}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-violet-500/25 transition hover:from-violet-700 hover:via-fuchsia-700 hover:to-indigo-700 disabled:cursor-not-allowed disabled:from-slate-300 disabled:via-slate-300 disabled:to-slate-300 disabled:shadow-none"
             >
               {isDuplicateEmail ? (
                 <>
