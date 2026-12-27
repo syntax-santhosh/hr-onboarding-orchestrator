@@ -1,5 +1,7 @@
 # Automated Employee Onboarding Orchestrator
 
+**Live App:** [https://hr-onboarding-orchestrator.vercel.app/apps/hr-onboarding](https://hr-onboarding-orchestrator.vercel.app/apps/hr-onboarding)
+
 An end-to-end HR and IT onboarding workflow application that turns a single new-hire intake form into a coordinated onboarding pipeline—automatically generating role-based IT access tickets, personalized Day-1 welcome emails, onboarding checklists, and integration webhook payloads.
 
 ## What It Does
